@@ -619,13 +619,45 @@ def test_iio_emu_manager_iiod_emu_backend(tmp_path, monkeypatch):
     assert called["cmd"] == ["iiod-emu", "emu:ctx.xml"]
     m_default.stop()
 
-    # Start failure reports backend name
+    # Start failure reports backend name and resets process handle
     bad_proc = Proc(fail=True)
     monkeypatch.setattr(plugin.subprocess, "Popen", lambda cmd: bad_proc)
     m_fail = plugin.iio_emu_manager("ctx.xml", backend="iiod-emu")
     with pytest.raises(Exception, match="iiod-emu failed to start"):
         m_fail.start()
     assert bad_proc.signals
+    assert m_fail.p is None
+
+
+def test_handle_iio_emu_does_not_mark_current_device_on_start_failure(
+    monkeypatch, tmp_path
+):
+    (tmp_path / "p.xml").write_text("<x/>")
+
+    class FailingEmu:
+        auto = True
+        current_device = None
+        p = None
+        xml_path = None
+        data_devices = None
+
+        def start(self):
+            raise RuntimeError("boom")
+
+        def stop(self):
+            pass
+
+    emu = FailingEmu()
+    req = types.SimpleNamespace(config=FakeConfig({"--emu-xml-dir": str(tmp_path)}))
+    monkeypatch.setattr(
+        plugin,
+        "get_hw_map",
+        lambda request: {"pluto": [{"emulate": [{"filename": "p.xml"}]}]},
+    )
+
+    with pytest.raises(RuntimeError, match="boom"):
+        plugin.handle_iio_emu({"hw": "pluto", "uri": "ip:1.2.3.4"}, req, emu)
+    assert emu.current_device is None
 
 
 def test_iio_emu_fixture_passes_explicit_backend(monkeypatch, tmp_path):

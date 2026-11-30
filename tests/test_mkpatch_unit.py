@@ -145,7 +145,9 @@ def test_v1_read_write_tracks_channel_device_debug_context_and_ignore(monkeypatc
     )
 
     tracker = DummyTracker()
-    tracker.debug_attr_reads_writes = {"dev": {"dbg": 0}}
+    tracker.device_attr_reads_writes["dev"]["ignored_dev_attr"] = 0
+    tracker.device_attr_reads_writes["dev"]["shared_name"] = 0
+    tracker.debug_attr_reads_writes = {"dev": {"dbg": 0, "shared_name": 0}}
     tracker.track_debug_props = True
     tracker.track_context_props = True
     tracker.ignore = IgnoreList(
@@ -157,6 +159,9 @@ def test_v1_read_write_tracks_channel_device_debug_context_and_ignore(monkeypatc
         ch = FakeChannel("chan", False, dev)
         ctx = FakeContext()
         buf = FakeBuffer()
+        shared_dev_attr = FakeAttr("shared_name", dev)
+        shared_dbg_attr = FakeAttr("shared_name", dev)
+        dev.debug_attrs = {"shared_name": shared_dbg_attr}
 
         # Channel attr
         assert mkpatch._read_v1(FakeAttr("attr", ch)) == "read:attr"
@@ -171,10 +176,17 @@ def test_v1_read_write_tracks_channel_device_debug_context_and_ignore(monkeypatc
             mkpatch._read_v1(FakeAttr("ignored_dev_attr", dev))
             == "read:ignored_dev_attr"
         )
+        assert tracker.device_attr_reads_writes["dev"]["ignored_dev_attr"] == 0
 
-        # Debug attr
+        # Debug attr + colliding device/debug attr name disambiguation
         assert mkpatch._read_v1(FakeAttr("dbg", dev)) == "read:dbg"
         assert tracker.debug_attr_reads_writes["dev"]["dbg"] == 1
+        assert mkpatch._read_v1(shared_dbg_attr) == "read:shared_name"
+        assert tracker.debug_attr_reads_writes["dev"]["shared_name"] == 1
+        assert tracker.device_attr_reads_writes["dev"]["shared_name"] == 0
+        assert mkpatch._read_v1(shared_dev_attr) == "read:shared_name"
+        assert tracker.device_attr_reads_writes["dev"]["shared_name"] == 1
+        assert tracker.debug_attr_reads_writes["dev"]["shared_name"] == 1
 
         # Context attr
         assert mkpatch._read_v1(FakeAttr("attr", ctx)) == "read:attr"

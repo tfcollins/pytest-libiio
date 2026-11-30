@@ -77,12 +77,27 @@ def _record_attr_v1(attr_obj):
             ig and ig.attr_ignored(device_name, None, attr_name, None)
         ):
             dev_map = tracker.device_attr_reads_writes.get(device_name, {})
-            if attr_name in dev_map:
-                dev_map[attr_name] += 1
-            elif getattr(tracker, "track_debug_props", False):
-                dbg_map = tracker.debug_attr_reads_writes.get(device_name, {})
-                if attr_name in dbg_map:
+            track_debug = getattr(tracker, "track_debug_props", False)
+            dbg_map = (
+                tracker.debug_attr_reads_writes.get(device_name, {})
+                if track_debug
+                else {}
+            )
+            in_dev = attr_name in dev_map
+            in_dbg = attr_name in dbg_map
+            if in_dev and in_dbg:
+                debug_attrs = getattr(parent, "debug_attrs", None)
+                if (
+                    isinstance(debug_attrs, dict)
+                    and debug_attrs.get(attr_name) == attr_obj
+                ):
                     dbg_map[attr_name] += 1
+                else:
+                    dev_map[attr_name] += 1
+            elif in_dev:
+                dev_map[attr_name] += 1
+            elif in_dbg:
+                dbg_map[attr_name] += 1
         logger.debug(
             f"Accessing attribute: {attr_name}, Channel: None, Device: {device_name}"
         )

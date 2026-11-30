@@ -70,6 +70,34 @@ class iio_emu_manager:
         if self.p:
             self.stop()
 
+    def _wait_until_ready(self, timeout: float = 10.0):
+        if self.p is None:
+            return
+        if self.p.poll():
+            self.p.send_signal(signal.SIGINT)
+            self.p = None
+            raise Exception(f"{self.backend} failed to start... exiting")
+        if self.p.poll() is not None:
+            return
+
+        port = self.custom_port or IIO_EMU_BASE_PORT
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            rc = self.p.poll()
+            if rc is not None:
+                self.p = None
+                raise Exception(f"{self.backend} failed to start... exiting")
+            try:
+                with socket.create_connection((self.local_ip, port), timeout=0.2):
+                    return
+            except OSError:
+                time.sleep(0.05)
+
+        self.stop()
+        raise Exception(
+            f"{self.backend} timed out waiting for {self.local_ip}:{port}... exiting"
+        )
+
     def start(self):
         if self.backend == "iiod-emu":
             cmd = ["iiod-emu"]
@@ -90,10 +118,7 @@ class iio_emu_manager:
                 cmd.append("-p")
                 cmd.append(f"{self.custom_port}")
         self.p = subprocess.Popen(cmd)
-        time.sleep(3)  # wait for server to boot
-        if self.p.poll():
-            self.p.send_signal(signal.SIGINT)
-            raise Exception(f"{self.backend} failed to start... exiting")
+        self._wait_until_ready()
 
     def stop(self):
         if self.p:
@@ -197,10 +222,10 @@ def handle_iio_emu(ctx, request, _iio_emu):
             if not os.path.exists(exml):
                 pytest.skip(f"No XML file found for hardware {ctx['hw']}")
             _iio_emu.xml_path = exml
-            _iio_emu.current_device = ctx["hw"]
             _iio_emu.data_devices = dd
             print(f"Starting {backend}")
             _iio_emu.start()
+            _iio_emu.current_device = ctx["hw"]
 
     return ctx
 
