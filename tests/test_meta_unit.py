@@ -201,3 +201,70 @@ def test_get_hardware_info_with_and_without_ssh(monkeypatch):
     info_with_ssh = meta.get_hardware_info(Ctx(), FakeSSH())
     assert "out:dmesg" in info_with_ssh["remote"]["dmesg"]
     assert "out:iio_info" in info_with_ssh["remote"]["iio_info"]
+
+
+def test_get_emulated_context_v1_buffers_events_and_str_ctx_attrs():
+    class V1Buffer:
+        def __init__(self, attrs):
+            self.attrs = attrs
+
+    class V1Channel:
+        def __init__(self):
+            self.attrs = {"ch_ok": ValueObj("123")}
+            self.event_attrs = {"thresh": ValueObj("50")}
+
+    class V1Device:
+        def __init__(self):
+            self.attrs = {"dev_ok": ValueObj("dev-val")}
+            self.debug_attrs = {}
+            self.event_attrs = {"dev_ev": ValueObj("ev-val")}
+            self._buffers = {
+                0: V1Buffer(
+                    {"watermark": ValueObj("2048"), "bad": MaybeFailAttr(fail=True)}
+                )
+            }
+            self._ch = V1Channel()
+
+        def find_channel(self, name, is_output):
+            return self._ch
+
+        def get_buffer(self, idx=0):
+            return self._buffers.get(idx)
+
+    class V1Context:
+        def __init__(self, xml):
+            self.xml = xml
+            # Plain string context attrs as returned by libiio v1
+            self.attrs = {"uri": "ip:127.0.0.1", "hw_model": "V1Board"}
+            self.dev = V1Device()
+
+        def find_device(self, name):
+            return self.dev
+
+    xml = """
+    <context name='ip'>
+      <context-attribute name='hw_model'/>
+      <device id='iio:device0' name='dev0'>
+        <attribute name='dev_ok'/>
+        <event-attribute name='dev_ev'/>
+        <channel id='voltage0' type='input'>
+          <scan-element index='0' format='le:S16/16&gt;&gt;0'/>
+          <attribute name='ch_ok'/>
+          <event-attribute name='thresh'/>
+        </channel>
+        <buffer index='0' direction='in'>
+          <attribute name='watermark'/>
+          <attribute name='bad'/>
+          <channel id='voltage0' type='input'/>
+        </buffer>
+      </device>
+    </context>
+    """
+    out = meta.get_emulated_context(V1Context(xml))
+    assert "V1Board" in out
+    assert "dev-val" in out
+    assert "ev-val" in out
+    assert 'name="thresh" value="50"' in out
+    assert 'name="watermark" value="2048"' in out
+    assert 'name="bad" value="ERROR"' in out
+    assert "<!ELEMENT buffer" in out

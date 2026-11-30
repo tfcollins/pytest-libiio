@@ -1,10 +1,20 @@
 # Emulation
 
-By leveraging [iio-emu](https://github.com/analogdevicesinc/iio-emu) hardware or contexts can be emulated for testing without physical devices. However, currently this emulation does not validate attribute rates, states of drivers, or equivalent data sources. This feature should be used to test a library itself rather than hardware drivers.
+Hardware or contexts can be emulated for testing without physical devices:
+
+- **libiio v0.x**: Uses [iio-emu](https://github.com/analogdevicesinc/iio-emu).
+- **libiio v1.x**: Uses libiio's built-in `iiod-emu` (`WITH_EMU_BACKEND=ON` and `WITH_IIOD_EMU=ON`), which serves `emu:<device.xml>` contexts over TCP without requiring `iio-emu`.
+
+By default (`--emu-backend=auto`), **pytest-libiio** automatically selects `iiod-emu` when libiio v1.x is installed and `iio-emu` when libiio v0.x is installed. You can override this explicitly with `--emu-backend=iiod-emu` or `--emu-backend=iio-emu`.
+
+However, currently this emulation does not validate attribute rates, states of drivers, or equivalent data sources. This feature should be used to test a library itself rather than hardware drivers.
 
 ## Set up
 
-To use device emulation you will need [libtinyiiod](https://github.com/analogdevicesinc/libtinyiiod) and [iio-emu](https://github.com/analogdevicesinc/iio-emu) libraries installed. **pytest-libiio** will take care of managing the *iio-emu* server automatically for you. **iio-emu** will also provide additional utilities incase XML need to be created for new devices.
+- **libiio v0.x**: Install [libtinyiiod](https://github.com/analogdevicesinc/libtinyiiod) and [iio-emu](https://github.com/analogdevicesinc/iio-emu).
+- **libiio v1.x**: Build [libiio](https://github.com/analogdevicesinc/libiio) with `-DWITH_EMU_BACKEND=ON -DWITH_IIOD_EMU=ON` and ensure `iiod-emu` is on your `PATH`.
+
+**pytest-libiio** will take care of managing the emulator server automatically for you.
 
 
 ## Adding device support

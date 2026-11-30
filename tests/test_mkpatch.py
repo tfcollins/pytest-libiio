@@ -99,7 +99,7 @@ def test_emulation_with_coverage(testdir, hw):
 
     # fnmatch_lines does an assertion internally
     result.stdout.fnmatch_lines(["*PASSED*"])
-    result.stdout.fnmatch_lines(["*Starting iio-emu*"])
+    result.stdout.fnmatch_lines(["*Starting iio*-emu*"])
     result.stdout.fnmatch_lines(["*IIO coverage tracking enabled*"])
 
     # Check output for coverage data

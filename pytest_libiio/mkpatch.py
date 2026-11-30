@@ -1,15 +1,27 @@
 import logging
-from pprint import pprint
+from typing import Any
 
 import iio
-from iio import ChannelAttr as _CAttr
-from iio import Context as _CtxAttr
-from iio import DeviceAttr as _DAttr
-from iio import _d_get_id, _d_get_name
+
+from ._compat import is_libiio_v1
 
 logger = logging.getLogger(__name__)
 
 coverage_tracker = None
+
+_IS_V1 = is_libiio_v1()
+
+_CAttr: Any = None
+_DAttr: Any = None
+_Attr: Any = None
+_d_get_id: Any = getattr(iio, "_d_get_id", None)
+_d_get_name: Any = getattr(iio, "_d_get_name", None)
+_orig_chan_read: Any = None
+_orig_chan_write: Any = None
+_orig_dev_read: Any = None
+_orig_dev_write: Any = None
+_orig_attr_read: Any = None
+_orig_attr_write: Any = None
 
 
 def _get_tracker():
@@ -19,6 +31,80 @@ def _get_tracker():
             "Coverage tracker is not set. Call set_coverage_tracker first."
         )
     return coverage_tracker
+
+
+def _record_attr_v1(attr_obj):
+    """Record an attribute access on libiio v1 if a coverage tracker is active."""
+    tracker = coverage_tracker
+    if tracker is None:
+        return
+
+    attr_name = attr_obj.name
+    parent = getattr(attr_obj, "_parent", None)
+    ig = getattr(tracker, "ignore", None)
+
+    channel_cls = getattr(iio, "Channel", ())
+    device_cls = tuple(
+        c for c in (getattr(iio, "Device", None), getattr(iio, "Trigger", None)) if c
+    )
+    context_cls = getattr(iio, "Context", ())
+
+    if channel_cls and isinstance(parent, channel_cls):
+        channel_name = parent.id
+        inout = "output" if parent.output else "input"
+        device = getattr(parent, "device", None)
+        device_name = device.name if device is not None else None
+        if (
+            device_name
+            and channel_name
+            and not (
+                ig and ig.attr_ignored(device_name, channel_name, attr_name, inout)
+            )
+        ):
+            ch_map = (
+                tracker.channel_attr_reads_writes.get(device_name, {})
+                .get(inout, {})
+                .get(channel_name, {})
+            )
+            if attr_name in ch_map:
+                ch_map[attr_name] += 1
+        logger.debug(
+            f"Accessing attribute: {attr_name}, Channel: {channel_name}, Device: {device_name}"
+        )
+    elif device_cls and isinstance(parent, device_cls):
+        device_name = parent.name
+        if device_name and not (
+            ig and ig.attr_ignored(device_name, None, attr_name, None)
+        ):
+            dev_map = tracker.device_attr_reads_writes.get(device_name, {})
+            if attr_name in dev_map:
+                dev_map[attr_name] += 1
+            elif getattr(tracker, "track_debug_props", False):
+                dbg_map = tracker.debug_attr_reads_writes.get(device_name, {})
+                if attr_name in dbg_map:
+                    dbg_map[attr_name] += 1
+        logger.debug(
+            f"Accessing attribute: {attr_name}, Channel: None, Device: {device_name}"
+        )
+    elif context_cls and isinstance(parent, context_cls):
+        if (
+            getattr(tracker, "track_context_props", False)
+            and attr_name in tracker.context_attr_reads_writes
+        ):
+            tracker.context_attr_reads_writes[attr_name] += 1
+        logger.debug(f"Accessing context attribute: {attr_name}")
+
+
+def _read_v1(self):
+    """MP Read method to capture attribute reads on libiio v1."""
+    _record_attr_v1(self)
+    return _orig_attr_read(self)
+
+
+def _write_v1(self, value):
+    """MP Write method to capture attribute writes on libiio v1."""
+    _record_attr_v1(self)
+    return _orig_attr_write(self, value)
 
 
 def _read(self):
@@ -101,21 +187,26 @@ def _write(self, value):
         raise ValueError("Context properties not supported yet")
 
 
-_orig_chan_read = _CAttr._read
-_orig_chan_write = _CAttr._write
-_orig_dev_read = _DAttr._read
-_orig_dev_write = _DAttr._write
-# _orig_ctx_read = _CtxAttr._read
-# _orig_ctx_write = _CtxAttr._write
+if _IS_V1:
+    _Attr = iio.Attr
+    _orig_attr_read = _Attr._read
+    _orig_attr_write = _Attr._write
+    setattr(_Attr, "_read", _read_v1)  # noqa: B010
+    setattr(_Attr, "_write", _write_v1)  # noqa: B010
+else:
+    _CAttr = iio.ChannelAttr
+    _DAttr = iio.DeviceAttr
+    _orig_chan_read = _CAttr._read
+    _orig_chan_write = _CAttr._write
+    _orig_dev_read = _DAttr._read
+    _orig_dev_write = _DAttr._write
 
-# Monkey-patch ChannelAttr to capture reads/writes; setattr is intentional
-# to make the dynamic patching explicit to type checkers.
-setattr(_CAttr, "_read", _read)  # noqa: B010
-setattr(_CAttr, "_write", _write)  # noqa: B010
-setattr(_DAttr, "_read", _read)  # noqa: B010
-setattr(_DAttr, "_write", _write)  # noqa: B010
-# setattr(_CtxAttr, "_read", _read)  # noqa: B010
-# setattr(_CtxAttr, "_write", _write)  # noqa: B010
+    # Monkey-patch ChannelAttr and DeviceAttr to capture reads/writes; setattr
+    # is intentional to make the dynamic patching explicit to type checkers.
+    setattr(_CAttr, "_read", _read)  # noqa: B010
+    setattr(_CAttr, "_write", _write)  # noqa: B010
+    setattr(_DAttr, "_read", _read)  # noqa: B010
+    setattr(_DAttr, "_write", _write)  # noqa: B010
 
 
 def set_coverage_tracker(tracker):
@@ -137,12 +228,15 @@ def unset_monkey_patch():
     if coverage_tracker:
         coverage_tracker = None
 
-    setattr(_CAttr, "_read", _orig_chan_read)  # noqa: B010
-    setattr(_CAttr, "_write", _orig_chan_write)  # noqa: B010
-    setattr(_DAttr, "_read", _orig_dev_read)  # noqa: B010
-    setattr(_DAttr, "_write", _orig_dev_write)  # noqa: B010
-    # setattr(_CtxAttr, "_read", _orig_ctx_read)  # noqa: B010
-    # setattr(_CtxAttr, "_write", _orig_ctx_write)  # noqa: B010
+    if _Attr is not None and _orig_attr_read is not None:
+        setattr(_Attr, "_read", _orig_attr_read)  # noqa: B010
+        setattr(_Attr, "_write", _orig_attr_write)  # noqa: B010
+    if _CAttr is not None and _orig_chan_read is not None:
+        setattr(_CAttr, "_read", _orig_chan_read)  # noqa: B010
+        setattr(_CAttr, "_write", _orig_chan_write)  # noqa: B010
+    if _DAttr is not None and _orig_dev_read is not None:
+        setattr(_DAttr, "_read", _orig_dev_read)  # noqa: B010
+        setattr(_DAttr, "_write", _orig_dev_write)  # noqa: B010
 
 
 logger.debug("iio.py monkey patch applied")

@@ -540,3 +540,124 @@ def test_import_lookup_and_find_contexts(tmp_path, monkeypatch, capsys):
     )
     with pytest.raises(FatalError):
         plugin.find_contexts(config, data, request)
+
+
+def test_is_libiio_v1(monkeypatch):
+    import pytest_libiio._compat as compat
+
+    monkeypatch.setattr(compat.iio, "version", (0, 26, "abc"))
+    assert compat.is_libiio_v1() is False
+
+    monkeypatch.setattr(compat.iio, "version", (1, 0, 0, "abc"))
+    assert compat.is_libiio_v1() is True
+
+    monkeypatch.setattr(compat.iio, "version", None)
+    monkeypatch.setattr(compat, "iio", types.SimpleNamespace(Attr=object))
+    assert compat.is_libiio_v1() is True
+
+    monkeypatch.setattr(
+        compat, "iio", types.SimpleNamespace(ChannelAttr=object, DeviceAttr=object)
+    )
+    assert compat.is_libiio_v1() is False
+
+
+def test_iio_emu_manager_iiod_emu_backend(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(plugin.iio_emu_manager, "__del__", lambda self: None)
+    monkeypatch.setattr(plugin.socket, "gethostname", lambda: "host")
+    monkeypatch.setattr(plugin.socket, "gethostbyname", lambda hostname: "127.0.0.1")
+    monkeypatch.setattr(plugin.time, "sleep", lambda _: None)
+    monkeypatch.delenv("IIO_EMU_URI", raising=False)
+
+    # Auto-selects iiod-emu when libiio v1 is detected
+    monkeypatch.setattr(plugin, "is_libiio_v1", lambda: True)
+    monkeypatch.setattr(plugin, "which", lambda name: None)
+    with pytest.raises(Exception, match="iiod-emu not found"):
+        plugin.iio_emu_manager("ctx.xml")
+
+    # Unsupported backend raises ValueError
+    with pytest.raises(ValueError, match="Unsupported emulation backend"):
+        plugin.iio_emu_manager("ctx.xml", backend="bogus")
+
+    monkeypatch.setattr(plugin, "which", lambda name: f"/usr/bin/{name}")
+
+    called = {}
+
+    class Proc:
+        def __init__(self, fail=False):
+            self.fail = fail
+            self.signals = []
+
+        def poll(self):
+            return 1 if self.fail else 0
+
+        def send_signal(self, sig):
+            self.signals.append(sig)
+
+    good_proc = Proc(fail=False)
+
+    def fake_popen(cmd):
+        called["cmd"] = cmd
+        return good_proc
+
+    monkeypatch.setattr(plugin.subprocess, "Popen", fake_popen)
+
+    m = plugin.iio_emu_manager("ctx.xml", custom_port=30499)
+    assert m.backend == "iiod-emu"
+    m.data_devices = ["iio:device1", "iio:device2"]
+    m.start()
+    assert called["cmd"] == ["iiod-emu", "-p", "30499", "emu:ctx.xml"]
+    assert not (tmp_path / "data_30499.bin").exists()
+    m.stop()
+    assert good_proc.signals
+
+    # Default port omits -p
+    m_default = plugin.iio_emu_manager("ctx.xml", backend="iiod-emu")
+    m_default.start()
+    assert called["cmd"] == ["iiod-emu", "emu:ctx.xml"]
+    m_default.stop()
+
+    # Start failure reports backend name
+    bad_proc = Proc(fail=True)
+    monkeypatch.setattr(plugin.subprocess, "Popen", lambda cmd: bad_proc)
+    m_fail = plugin.iio_emu_manager("ctx.xml", backend="iiod-emu")
+    with pytest.raises(Exception, match="iiod-emu failed to start"):
+        m_fail.start()
+    assert bad_proc.signals
+
+
+def test_iio_emu_fixture_passes_explicit_backend(monkeypatch, tmp_path):
+    captured = {}
+
+    class FakeEmuWithBackend:
+        def __init__(self, xml_path, auto, custom_port=None, backend=None):
+            captured["backend"] = backend
+            self.xml_path = xml_path
+            self.auto = auto
+            self.custom_port = custom_port
+
+        def start(self):
+            pass
+
+        def stop(self):
+            pass
+
+    monkeypatch.setattr(plugin, "iio_emu_manager", FakeEmuWithBackend)
+    xml = tmp_path / "ctx.xml"
+    xml.write_text("<x/>")
+    request = types.SimpleNamespace(
+        config=FakeConfig(
+            {
+                "--emu": True,
+                "--emu-xml": str(xml),
+                "--emu-backend": "iiod-emu",
+                "--adi-hw-map": False,
+                "--custom-hw-map": None,
+            }
+        )
+    )
+    gen = plugin._iio_emu.__wrapped__(request, "master")
+    next(gen)
+    assert captured["backend"] == "iiod-emu"
+    with pytest.raises(StopIteration):
+        next(gen)
