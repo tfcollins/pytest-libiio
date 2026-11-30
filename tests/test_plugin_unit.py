@@ -41,6 +41,7 @@ class FakeItem:
 
 
 def test_iio_emu_manager_init_uri_and_missing_binary(monkeypatch):
+    monkeypatch.setattr(plugin, "is_libiio_v1", lambda: False)
     monkeypatch.setattr(plugin.iio_emu_manager, "__del__", lambda self: None)
     monkeypatch.setattr(plugin, "which", lambda name: None)
     with pytest.raises(Exception, match="iio-emu not found"):
@@ -61,6 +62,7 @@ def test_iio_emu_manager_init_uri_and_missing_binary(monkeypatch):
 
 def test_iio_emu_manager_start_stop_and_failure(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(plugin, "is_libiio_v1", lambda: False)
     monkeypatch.setattr(plugin, "which", lambda name: "/usr/bin/iio-emu")
     monkeypatch.setattr(plugin.socket, "gethostname", lambda: "host")
     monkeypatch.setattr(plugin.socket, "gethostbyname", lambda hostname: "127.0.0.2")

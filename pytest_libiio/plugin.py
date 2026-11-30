@@ -45,6 +45,7 @@ class iio_emu_manager:
         self.data_devices: Optional[list] = None
         self.custom_port = custom_port
         self.hw: Optional[dict] = None
+        self.p: Optional[subprocess.Popen] = None
 
         if backend is None or backend == "auto":
             self.backend = "iiod-emu" if is_libiio_v1() else "iio-emu"
@@ -61,7 +62,6 @@ class iio_emu_manager:
         self.uri = f"ip:{self.local_ip}"
         if self.custom_port:
             self.uri += f":{self.custom_port}"
-        self.p: Optional[subprocess.Popen] = None
         env_uri = os.getenv("IIO_EMU_URI")
         if env_uri:
             self.uri = env_uri
