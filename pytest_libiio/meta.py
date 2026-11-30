@@ -18,13 +18,21 @@ except ImportError:
 
 
 def __get_value_from_hw(
-    ctx, attrib, ptype, attr_name, dev_name=None, ch_name=None, is_output=False
+    ctx,
+    attrib,
+    ptype,
+    attr_name,
+    dev_name=None,
+    ch_name=None,
+    is_output=False,
+    buf_idx=0,
 ):
     if "value" in attrib:
         value = attrib["value"]
     else:
         if ptype == "context":
-            value = ctx.attrs[attr_name].value
+            val = ctx.attrs[attr_name]
+            value = val.value if hasattr(val, "value") else val
         elif ptype == "device":
             dev = ctx.find_device(str(dev_name))
             try:
@@ -41,17 +49,37 @@ def __get_value_from_hw(
                     value = "ERROR"
             else:
                 value = "NO ATTRS FOR CHANNEL"
+        elif ptype == "channel_event":
+            dev = ctx.find_device(str(dev_name))
+            ch = dev.find_channel(str(ch_name), is_output)
+            if hasattr(ch, "event_attrs") and attr_name in ch.event_attrs:
+                try:
+                    value = ch.event_attrs[attr_name].value
+                except OSError:
+                    value = "ERROR"
+            else:
+                value = "NO ATTRS FOR CHANNEL"
         elif ptype == "debug":
             dev = ctx.find_device(str(dev_name))
             try:
                 value = dev.debug_attrs[attr_name].value
             except OSError:
                 value = "ERROR"
+        elif ptype == "event":
+            dev = ctx.find_device(str(dev_name))
+            try:
+                value = dev.event_attrs[attr_name].value
+            except (OSError, KeyError, AttributeError):
+                value = "ERROR"
         elif ptype == "buffer":
             dev = ctx.find_device(str(dev_name))
             try:
-                value = dev.buffer_attrs[attr_name].value
-            except OSError:
+                if hasattr(dev, "buffer_attrs"):
+                    value = dev.buffer_attrs[attr_name].value
+                else:
+                    buf = dev.get_buffer(buf_idx)
+                    value = buf.attrs[attr_name].value if buf is not None else "ERROR"
+            except (OSError, KeyError, AttributeError):
                 value = "ERROR"
         else:
             raise Exception("Unknown property type")
@@ -91,6 +119,28 @@ def get_emulated_context(ctx: iio.Context):
             device_name_id = __get_name_id(item)
             # Devices
             for sitem in item:
+                # libiio v1 <buffer index="0" ...> container
+                if sitem.tag == "buffer":
+                    buf_idx = int(sitem.attrib.get("index", 0))
+                    for ssitem in sitem:
+                        if ssitem.tag == "channel":
+                            continue
+                        if ssitem.tag == "attribute":
+                            buf_attr_name = __get_name_id(ssitem)
+                            value = __get_value_from_hw(
+                                ctx,
+                                ssitem.attrib,
+                                "buffer",
+                                buf_attr_name,
+                                device_name_id,
+                                buf_idx=buf_idx,
+                            )
+                            dprint(
+                                "BUFFER", device_name_id, buf_idx, buf_attr_name, value
+                            )
+                            ssitem.attrib["value"] = value
+                    continue
+
                 attr_name_id = __get_name_id(sitem)
                 # Device attributes
                 if sitem.tag == "attribute":
@@ -112,10 +162,15 @@ def get_emulated_context(ctx: iio.Context):
                         if ssitem.tag == "scan-element":
                             continue  # FIXME
                         channel_attr_name_id = __get_name_id(ssitem)
+                        ch_ptype = (
+                            "channel_event"
+                            if ssitem.tag == "event-attribute"
+                            else "channel"
+                        )
                         value = __get_value_from_hw(
                             ctx,
                             ssitem.attrib,
-                            "channel",
+                            ch_ptype,
                             channel_attr_name_id,
                             device_name_id,
                             channel_name_id,
@@ -136,6 +191,13 @@ def get_emulated_context(ctx: iio.Context):
                         ctx, sitem.attrib, "debug", attr_name_id, device_name_id
                     )
                     dprint("DEBUG", device_name_id, attr_name_id, value)
+                    sitem.attrib["value"] = value
+
+                elif sitem.tag == "event-attribute":
+                    value = __get_value_from_hw(
+                        ctx, sitem.attrib, "event", attr_name_id, device_name_id
+                    )
+                    dprint("EVENT", device_name_id, attr_name_id, value)
                     sitem.attrib["value"] = value
 
                 elif sitem.tag == "buffer-attribute":
@@ -163,18 +225,22 @@ def get_emulated_context(ctx: iio.Context):
     doctype = f"<!DOCTYPE context [\n\
         <!ELEMENT context (device | context-attribute)*>\n\
         <!ELEMENT context-attribute EMPTY>\n\
-        <!ELEMENT device (channel | attribute | debug-attribute | buffer-attribute)*>\n\
-        <!ELEMENT channel (scan-element?, attribute*)>\n\
+        <!ELEMENT device (channel | buffer | attribute | debug-attribute | event-attribute | buffer-attribute)*>\n\
+        <!ELEMENT buffer (attribute*, channel*)>\n\
+        <!ELEMENT channel (scan-element?, attribute*, event-attribute*)>\n\
         <!ELEMENT attribute EMPTY><!ELEMENT scan-element EMPTY>\n\
         <!ELEMENT debug-attribute EMPTY>\n\
+        <!ELEMENT event-attribute EMPTY>\n\
         <!ELEMENT buffer-attribute EMPTY>\n\
         {full}\n\
         <!ATTLIST context-attribute name CDATA #REQUIRED value CDATA #REQUIRED>\n\
-        <!ATTLIST device id CDATA #REQUIRED name CDATA #IMPLIED>\n\
-        <!ATTLIST channel id CDATA #REQUIRED type (input|output) #REQUIRED name CDATA #IMPLIED>\n\
+        <!ATTLIST device id CDATA #REQUIRED name CDATA #IMPLIED label CDATA #IMPLIED>\n\
+        <!ATTLIST buffer index CDATA #REQUIRED direction (in|out) #IMPLIED>\n\
+        <!ATTLIST channel id CDATA #REQUIRED type (input|output) #REQUIRED name CDATA #IMPLIED label CDATA #IMPLIED>\n\
         <!ATTLIST scan-element index CDATA #REQUIRED format CDATA #REQUIRED scale CDATA #IMPLIED>\n\
         <!ATTLIST attribute name CDATA #REQUIRED filename CDATA #IMPLIED value CDATA #IMPLIED>\n\
         <!ATTLIST debug-attribute name CDATA #REQUIRED value CDATA #IMPLIED>\n\
+        <!ATTLIST event-attribute name CDATA #REQUIRED filename CDATA #IMPLIED value CDATA #IMPLIED>\n\
         <!ATTLIST buffer-attribute name CDATA #REQUIRED value CDATA #IMPLIED>\n\
     ]>"
 

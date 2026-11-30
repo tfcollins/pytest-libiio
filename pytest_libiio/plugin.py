@@ -17,6 +17,7 @@ import yaml
 
 import pytest_libiio.meta as meta
 
+from ._compat import is_libiio_v1
 from .coverage import MultiContextTracker
 
 IIO_EMU_BASE_PORT = 30431
@@ -34,6 +35,7 @@ class iio_emu_manager:
         rx_dev: Optional[str] = None,
         tx_dev: Optional[str] = None,
         custom_port: Optional[int] = None,
+        backend: Optional[str] = None,
     ):
         self.xml_path = xml_path
         self.rx_dev = rx_dev
@@ -43,17 +45,23 @@ class iio_emu_manager:
         self.data_devices: Optional[list] = None
         self.custom_port = custom_port
         self.hw: Optional[dict] = None
+        self.p: Optional[subprocess.Popen] = None
 
-        iio_emu = which("iio-emu") is None
-        if iio_emu:
-            raise Exception("iio-emu not found on path")
+        if backend is None or backend == "auto":
+            self.backend = "iiod-emu" if is_libiio_v1() else "iio-emu"
+        elif backend in ("iio-emu", "iiod-emu"):
+            self.backend = backend
+        else:
+            raise ValueError(f"Unsupported emulation backend: {backend}")
+
+        if which(self.backend) is None:
+            raise Exception(f"{self.backend} not found on path")
 
         hostname = socket.gethostname()
         self.local_ip = socket.gethostbyname(hostname)
         self.uri = f"ip:{self.local_ip}"
         if self.custom_port:
             self.uri += f":{self.custom_port}"
-        self.p: Optional[subprocess.Popen] = None
         env_uri = os.getenv("IIO_EMU_URI")
         if env_uri:
             self.uri = env_uri
@@ -62,27 +70,65 @@ class iio_emu_manager:
         if self.p:
             self.stop()
 
-    def start(self):
-        port_suffix = f"_{self.custom_port}" if self.custom_port else ""
-        self.data_file = f"data{port_suffix}.bin"
-        with open(self.data_file, "w"):
-            pass
-        cmd = ["iio-emu", "generic", self.xml_path]
-        if self.data_devices:
-            for dev in self.data_devices:
-                cmd.append(f"{dev}@{self.data_file}")
-        if self.custom_port:
-            cmd.append("-p")
-            cmd.append(f"{self.custom_port}")
-        self.p = subprocess.Popen(cmd)
-        time.sleep(3)  # wait for server to boot
+    def _wait_until_ready(self, timeout: float = 10.0):
+        if self.p is None:
+            return
         if self.p.poll():
             self.p.send_signal(signal.SIGINT)
-            raise Exception("iio-emu failed to start... exiting")
+            self.p = None
+            raise Exception(f"{self.backend} failed to start... exiting")
+        if self.p.poll() is not None:
+            return
+
+        port = self.custom_port or IIO_EMU_BASE_PORT
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            rc = self.p.poll()
+            if rc is not None:
+                self.p = None
+                raise Exception(f"{self.backend} failed to start... exiting")
+            try:
+                with socket.create_connection((self.local_ip, port), timeout=0.2):
+                    return
+            except OSError:
+                time.sleep(0.05)
+
+        self.stop()
+        raise Exception(
+            f"{self.backend} timed out waiting for {self.local_ip}:{port}... exiting"
+        )
+
+    def start(self):
+        if self.backend == "iiod-emu":
+            cmd = ["iiod-emu"]
+            if self.custom_port:
+                cmd.append("-p")
+                cmd.append(f"{self.custom_port}")
+            cmd.append(f"emu:{self.xml_path}")
+        else:
+            port_suffix = f"_{self.custom_port}" if self.custom_port else ""
+            self.data_file = f"data{port_suffix}.bin"
+            with open(self.data_file, "w"):
+                pass
+            cmd = ["iio-emu", "generic", self.xml_path]
+            if self.data_devices:
+                for dev in self.data_devices:
+                    cmd.append(f"{dev}@{self.data_file}")
+            if self.custom_port:
+                cmd.append("-p")
+                cmd.append(f"{self.custom_port}")
+        self.p = subprocess.Popen(cmd)
+        self._wait_until_ready()
 
     def stop(self):
         if self.p:
             self.p.send_signal(signal.SIGINT)
+            if hasattr(self.p, "wait"):
+                try:
+                    self.p.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    self.p.kill()
+                    self.p.wait(timeout=5)
         self.p = None
         if hasattr(self, "data_file") and os.path.exists(self.data_file):
             os.remove(self.data_file)
@@ -153,13 +199,14 @@ def extract_ignores(map):
 
 def handle_iio_emu(ctx, request, _iio_emu):
     if "hw" in ctx and hasattr(_iio_emu, "auto") and _iio_emu.auto:
+        backend = getattr(_iio_emu, "backend", "iio-emu")
         if _iio_emu.current_device != ctx["hw"]:
             # restart with new hw
             if _iio_emu.p:
-                print("Stopping iio-emu")
+                print(f"Stopping {backend}")
                 _iio_emu.stop()
             elif _iio_emu.current_device:
-                print("Using same hardware not restarting iio-emu")
+                print(f"Using same hardware not restarting {backend}")
 
             map = get_hw_map(request)
             fn, dd = get_filename(map, ctx["hw"])
@@ -175,10 +222,10 @@ def handle_iio_emu(ctx, request, _iio_emu):
             if not os.path.exists(exml):
                 pytest.skip(f"No XML file found for hardware {ctx['hw']}")
             _iio_emu.xml_path = exml
-            _iio_emu.current_device = ctx["hw"]
             _iio_emu.data_devices = dd
-            print("Starting iio-emu")
+            print(f"Starting {backend}")
             _iio_emu.start()
+            _iio_emu.current_device = ctx["hw"]
 
     return ctx
 
@@ -232,7 +279,15 @@ def pytest_addoption(parser):
         action="store_true",
         dest="emu",
         default=False,
-        help="Enable context emulation with iio-emu.",
+        help="Enable context emulation (iio-emu for libiio v0.x, iiod-emu for libiio v1.x).",
+    )
+    group.addoption(
+        "--emu-backend",
+        action="store",
+        dest="emu_backend",
+        choices=["auto", "iio-emu", "iiod-emu"],
+        default="auto",
+        help="Emulation backend to use: 'auto' (default), 'iio-emu', or 'iiod-emu'.",
     )
     group.addoption(
         "--emu-xml",
@@ -545,12 +600,19 @@ def _iio_emu(request, worker_id):
             logger = logging.getLogger()
             logger.info(f"Using custom port {custom_port}")
 
+        emu_backend = request.config.getoption("--emu-backend", "auto")
+        emu_kwargs = {}
+        if emu_backend and emu_backend != "auto":
+            emu_kwargs["backend"] = emu_backend
+
         exml = request.config.getoption("--emu-xml")
         if exml:
             if not os.path.exists(exml):
                 raise Exception(f"{exml} not found")
 
-            emu = iio_emu_manager(xml_path=exml, auto=False, custom_port=custom_port)
+            emu = iio_emu_manager(
+                xml_path=exml, auto=False, custom_port=custom_port, **emu_kwargs
+            )
             emu.start()
             yield emu
             emu.stop()
@@ -572,7 +634,9 @@ def _iio_emu(request, worker_id):
                         devices.append(field)
                 hw_w_emulation[hw]["devices"] = devices
 
-        emu = iio_emu_manager(xml_path="auto", auto=True, custom_port=custom_port)
+        emu = iio_emu_manager(
+            xml_path="auto", auto=True, custom_port=custom_port, **emu_kwargs
+        )
         emu.hw = hw_w_emulation
 
         yield emu
@@ -765,7 +829,9 @@ def find_contexts(config, map, request):
     for uri in ctxs:
         info = ctxs[uri]
         type = uri.split(":")[0]
-        devices = info.split("(")[1].split(")")[0]
+        devices = (
+            info.split("(")[1].split(")")[0] if "(" in info and ")" in info else ""
+        )
 
         if config.getoption("--scan-verbose"):
             string = "\nContext: {}".format(uri)

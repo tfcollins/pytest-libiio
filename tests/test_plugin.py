@@ -307,7 +307,7 @@ def test_iio_uri_fixture_emulation(testdir, hw):
 
     # fnmatch_lines does an assertion internally
     result.stdout.fnmatch_lines(["*PASSED*"])
-    result.stdout.fnmatch_lines(["*Starting iio-emu*"])
+    result.stdout.fnmatch_lines(["*Starting iio*-emu*"])
 
     # make sure that that we get a '0' exit code for the testsuite
     assert result.ret == 0

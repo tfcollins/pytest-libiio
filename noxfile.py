@@ -18,6 +18,17 @@ TEST_DEPS = [
     "paramiko",
 ]
 
+TEST_V1_DEPS = [
+    "pytest>=3.0",
+    "pyyaml",
+    "pytest-mock",
+    "pytest-cov",
+    "pytest-xdist",
+    "paramiko",
+    "lxml",
+    "click",
+]
+
 
 @nox.session(python=PYTHON_VERSIONS)
 def tests(session):
@@ -29,6 +40,32 @@ def tests(session):
         "tests",
         "--cov=pytest_libiio",
         "--cov-append",
+        "--cov-report=term-missing",
+        f"--resource-dir={HERE / 'tests' / 'resources'}",
+        *session.posargs,
+    )
+
+
+@nox.session(python="3.12")
+def tests_v1(session):
+    """Run the test suite against libiio v1 and iiod-emu.
+
+    Set LIBIIO_PYTHON_DIR to the path of libiio's bindings/python directory
+    (e.g. ../libiio/bindings/python) if pylibiio v1 is not installed from PyPI.
+    """
+    import os
+
+    session.install(*TEST_V1_DEPS)
+    py_dir = os.environ.get("LIBIIO_PYTHON_DIR")
+    if py_dir:
+        session.install(py_dir)
+    else:
+        session.install("pylibiio>=1.0")
+    session.install("--no-deps", "-e", ".")
+    session.run(
+        "pytest",
+        "tests",
+        "--cov=pytest_libiio",
         "--cov-report=term-missing",
         f"--resource-dir={HERE / 'tests' / 'resources'}",
         *session.posargs,
