@@ -420,37 +420,41 @@ drivers and tests.</p>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--emu</span></code></p></td>
 <td><p>off</p></td>
-<td><p>Launch <a class="reference external" href="https://github.com/analogdevicesinc/iio-emu">iio-emu</a> and run tests against the emulator. See <a class="reference internal" href="emulation.html"><span class="std std-doc">Emulation</span></a> and <a class="reference internal" href="fixtures.html#scenario-emulation-mode"><span class="std std-ref">Scenario: emulation mode</span></a>.</p></td>
+<td><p>Launch the emulator (<code class="docutils literal notranslate"><span class="pre">iio-emu</span></code> on libiio v0.x, <code class="docutils literal notranslate"><span class="pre">iiod-emu</span></code> on libiio v1.x) and run tests against it. See <a class="reference internal" href="emulation.html"><span class="std std-doc">Emulation</span></a> and <a class="reference internal" href="fixtures.html#scenario-emulation-mode"><span class="std std-ref">Scenario: emulation mode</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--emu-xml=PATH</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--emu-backend=BACKEND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+<td><p>Choose the emulation backend: <code class="docutils literal notranslate"><span class="pre">auto</span></code> (<code class="docutils literal notranslate"><span class="pre">iiod-emu</span></code> on libiio v1.x, <code class="docutils literal notranslate"><span class="pre">iio-emu</span></code> on libiio v0.x), <code class="docutils literal notranslate"><span class="pre">iio-emu</span></code>, or <code class="docutils literal notranslate"><span class="pre">iiod-emu</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--emu-xml=PATH</span></code></p></td>
 <td><p><em>(auto)</em></p></td>
-<td><p>Path or name of an iio-emu XML to load. Without it, XML files are picked from the hardware map.</p></td>
+<td><p>Path or name of an emulator XML to load. Without it, XML files are picked from the hardware map.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--emu-xml-dir=DIR</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--emu-xml-dir=DIR</span></code></p></td>
 <td><p><em>(bundled)</em></p></td>
 <td><p>Override the directory that holds emulator XML files (defaults to <code class="docutils literal notranslate"><span class="pre">pytest_libiio/resources/devices</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--telm</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--telm</span></code></p></td>
 <td><p>off</p></td>
 <td><p>Capture before/after telemetry for every test that uses <code class="docutils literal notranslate"><span class="pre">iio_uri</span></code>. See <a class="reference internal" href="#telemetry">Telemetry</a>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--telm-data-folder=DIR</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--telm-data-folder=DIR</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">telm_data</span></code></p></td>
 <td><p>Folder for telemetry pickle files.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--iio-coverage</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--iio-coverage</span></code></p></td>
 <td><p>off</p></td>
 <td><p>Track IIO attribute reads/writes across the session. See <a class="reference internal" href="#coverage-tracking">Coverage tracking</a>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--iio-coverage-folder=DIR</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--iio-coverage-folder=DIR</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">iio_coverage_results</span></code></p></td>
 <td><p>Folder for per-context coverage JSON + the aggregated markdown report.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--iio-coverage-debug-props</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--iio-coverage-debug-props</span></code></p></td>
 <td><p>off</p></td>
 <td><p>Also track IIO debug attributes.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--iio-coverage-print-results</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--iio-coverage-print-results</span></code></p></td>
 <td><p>off</p></td>
 <td><p>Print the per-context attribute map to stdout after the session.</p></td>
 </tr>
@@ -546,14 +550,14 @@ counted when accessed and do not appear in the coverage denominator.</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">ignore</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">devices</span><span class="p">:</span><span class="w">                                   </span><span class="c1"># whole devices (all channels/attrs)</span>
 <span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xadc</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;cf-*&quot;</span><span class="w">                                  </span><span class="c1"># glob: every capture device</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"cf-*"</span><span class="w">                                  </span><span class="c1"># glob: every capture device</span>
 <span class="w">      </span><span class="nt">channels</span><span class="p">:</span><span class="w">                                  </span><span class="c1"># whole channels (all their attrs)</span>
 <span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="nv">ad9361-phy</span><span class="p p-Indicator">,</span><span class="nt"> id</span><span class="p">:</span><span class="w"> </span><span class="nv">voltage0</span><span class="p p-Indicator">}</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="nv">ad9361-phy</span><span class="p p-Indicator">,</span><span class="nt"> id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;voltage*&quot;</span><span class="p p-Indicator">,</span><span class="nt"> direction</span><span class="p">:</span><span class="w"> </span><span class="nv">output</span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="nv">ad9361-phy</span><span class="p p-Indicator">,</span><span class="nt"> id</span><span class="p">:</span><span class="w"> </span><span class="s">"voltage*"</span><span class="p p-Indicator">,</span><span class="nt"> direction</span><span class="p">:</span><span class="w"> </span><span class="nv">output</span><span class="p p-Indicator">}</span>
 <span class="w">      </span><span class="nt">attributes</span><span class="p">:</span>
 <span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="nv">ad9361-phy</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">calib_mode_available</span><span class="p p-Indicator">}</span><span class="w">        </span><span class="c1"># device-level attr</span>
 <span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="nv">ad9361-phy</span><span class="p p-Indicator">,</span><span class="nt"> channel</span><span class="p">:</span><span class="w"> </span><span class="nv">voltage0</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">hardwaregain</span><span class="p p-Indicator">}</span><span class="w">  </span><span class="c1"># channel attr</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;*&quot;</span><span class="p p-Indicator">,</span><span class="nt"> channel</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;*&quot;</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">raw</span><span class="p p-Indicator">}</span><span class="w">                  </span><span class="c1"># raw on every channel</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="s">"*"</span><span class="p p-Indicator">,</span><span class="nt"> channel</span><span class="p">:</span><span class="w"> </span><span class="s">"*"</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">raw</span><span class="p p-Indicator">}</span><span class="w">                  </span><span class="c1"># raw on every channel</span>
 </pre></div>
 </div>
 <ul class="simple">

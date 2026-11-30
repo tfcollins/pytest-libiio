@@ -430,10 +430,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;adxl355&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;accel_x&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;calibbias&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"adxl355"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"accel_x"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"calibbias"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -486,10 +486,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;adxl355&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;accel_y&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;calibbias&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"adxl355"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"accel_y"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"calibbias"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -542,10 +542,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;adxl355&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;accel_z&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;calibbias&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"adxl355"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"accel_z"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"calibbias"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -582,10 +582,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;adxl355&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;temp&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;offset&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"adxl355"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"temp"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"offset"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -608,10 +608,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;adxl355&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;timestamp&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"adxl355"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"timestamp"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">""</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 <hr class="docutils" />

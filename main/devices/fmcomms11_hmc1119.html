@@ -406,10 +406,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;hmc1119&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;voltage0&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;hardwaregain&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"hmc1119"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"voltage0"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"hardwaregain"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 <hr class="docutils" />

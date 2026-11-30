@@ -15,8 +15,9 @@ drivers and tests.
 | `--custom-hw-map=PATH` | _(none)_ | Path to a custom hardware map YAML. See [Hardware maps](#hardware-maps). |
 | `--hw=NAME` | _(none)_ | Treat the `--uri` target as this hardware name, ignoring the map. Requires `--uri`. |
 | `--skip-scan` | off | Skip the Zeroconf/avahi scan. Typically used in CI together with `--uri` or `--emu`. |
-| `--emu` | off | Launch [iio-emu](https://github.com/analogdevicesinc/iio-emu) and run tests against the emulator. See [Emulation](emulation.md) and [Scenario: emulation mode](fixtures.md#scenario-emulation-mode). |
-| `--emu-xml=PATH` | _(auto)_ | Path or name of an iio-emu XML to load. Without it, XML files are picked from the hardware map. |
+| `--emu` | off | Launch the emulator (`iio-emu` on libiio v0.x, `iiod-emu` on libiio v1.x) and run tests against it. See [Emulation](emulation.md) and [Scenario: emulation mode](fixtures.md#scenario-emulation-mode). |
+| `--emu-backend=BACKEND` | `auto` | Choose the emulation backend: `auto` (`iiod-emu` on libiio v1.x, `iio-emu` on libiio v0.x), `iio-emu`, or `iiod-emu`. |
+| `--emu-xml=PATH` | _(auto)_ | Path or name of an emulator XML to load. Without it, XML files are picked from the hardware map. |
 | `--emu-xml-dir=DIR` | _(bundled)_ | Override the directory that holds emulator XML files (defaults to `pytest_libiio/resources/devices`). |
 | `--telm` | off | Capture before/after telemetry for every test that uses `iio_uri`. See [Telemetry](#telemetry). |
 | `--telm-data-folder=DIR` | `telm_data` | Folder for telemetry pickle files. |

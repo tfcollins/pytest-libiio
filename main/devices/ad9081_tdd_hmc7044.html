@@ -445,10 +445,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;hmc7044&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;CORE_CLK_RX&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"hmc7044"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"CORE_CLK_RX"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -481,10 +481,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;hmc7044&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;CORE_CLK_RX_ALT&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"hmc7044"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"CORE_CLK_RX_ALT"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -517,10 +517,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;hmc7044&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;FPGA_REFCLK2&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"hmc7044"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"FPGA_REFCLK2"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -553,10 +553,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;hmc7044&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;FPGA_SYSREF&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"hmc7044"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"FPGA_SYSREF"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -589,10 +589,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;hmc7044&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;DEV_REFCLK&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"hmc7044"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"DEV_REFCLK"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -625,10 +625,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;hmc7044&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;DEV_SYSREF&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"hmc7044"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"DEV_SYSREF"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -661,10 +661,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;hmc7044&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;CORE_CLK_TX&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"hmc7044"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"CORE_CLK_TX"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -697,10 +697,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;hmc7044&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;FPGA_REFCLK1&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"hmc7044"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"FPGA_REFCLK1"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 <hr class="docutils" />

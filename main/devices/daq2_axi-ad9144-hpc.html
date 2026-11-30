@@ -422,10 +422,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;axi-ad9144-hpc&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;1A&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"axi-ad9144-hpc"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"1A"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -470,10 +470,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;axi-ad9144-hpc&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;1B&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"axi-ad9144-hpc"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"1B"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -518,10 +518,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;axi-ad9144-hpc&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;2A&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"axi-ad9144-hpc"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"2A"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -566,10 +566,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;axi-ad9144-hpc&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;2B&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"axi-ad9144-hpc"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"2B"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -614,10 +614,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;axi-ad9144-hpc&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;3A&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"axi-ad9144-hpc"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"3A"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -662,10 +662,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;axi-ad9144-hpc&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;3B&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"axi-ad9144-hpc"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"3B"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -710,10 +710,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;axi-ad9144-hpc&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;4A&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"axi-ad9144-hpc"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"4A"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -758,10 +758,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;axi-ad9144-hpc&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;4B&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;frequency&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"axi-ad9144-hpc"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"4B"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"frequency"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -794,10 +794,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;axi-ad9144-hpc&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;temp0&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;calibbias&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"axi-ad9144-hpc"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"temp0"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"calibbias"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -834,10 +834,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;axi-ad9144-hpc&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;voltage0&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;calibphase&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"axi-ad9144-hpc"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"voltage0"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"calibphase"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -874,10 +874,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;axi-ad9144-hpc&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;voltage1&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;calibphase&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"axi-ad9144-hpc"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"voltage1"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"calibphase"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -914,10 +914,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;axi-ad9144-hpc&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;voltage2&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;calibphase&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"axi-ad9144-hpc"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"voltage2"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"calibphase"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 </section>
@@ -954,10 +954,10 @@
 </div>
 <p><strong>Python bindings example:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
-<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">&quot;ip:analog&quot;</span><span class="p">)</span>
-<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;axi-ad9144-hpc&quot;</span><span class="p">)</span>
-<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">&quot;voltage3&quot;</span><span class="p">)</span>
-<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;calibphase&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="s2">"ip:analog"</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"axi-ad9144-hpc"</span><span class="p">)</span>
+<span class="n">chan</span> <span class="o">=</span> <span class="n">dev</span><span class="o">.</span><span class="n">find_channel</span><span class="p">(</span><span class="s2">"voltage3"</span><span class="p">)</span>
+<span class="n">rval</span> <span class="o">=</span> <span class="n">chan</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"calibphase"</span><span class="p">]</span><span class="o">.</span><span class="n">value</span>
 </pre></div>
 </div>
 <hr class="docutils" />

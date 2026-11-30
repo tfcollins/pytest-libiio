@@ -398,7 +398,7 @@ the test body.</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
 
 
-<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">([</span><span class="s2">&quot;adrv9361&quot;</span><span class="p">,</span> <span class="s2">&quot;pluto&quot;</span><span class="p">])</span>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">([</span><span class="s2">"adrv9361"</span><span class="p">,</span> <span class="s2">"pluto"</span><span class="p">])</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_identify_device</span><span class="p">(</span><span class="n">iio_uri</span><span class="p">):</span>
     <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">iio_uri</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">ctx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
@@ -417,11 +417,11 @@ The test is skipped if no matching context is found.</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
 
 
-<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">&quot;adrv9361&quot;</span><span class="p">)</span>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">"adrv9361"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_device_drivers</span><span class="p">(</span><span class="n">single_ctx_desc</span><span class="p">):</span>
-    <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">single_ctx_desc</span><span class="p">[</span><span class="s2">&quot;uri&quot;</span><span class="p">])</span>
-    <span class="k">assert</span> <span class="n">single_ctx_desc</span><span class="p">[</span><span class="s2">&quot;hw&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;adrv9361&quot;</span>
-    <span class="k">assert</span> <span class="s2">&quot;ad9361-phy&quot;</span> <span class="ow">in</span> <span class="n">single_ctx_desc</span><span class="p">[</span><span class="s2">&quot;devices&quot;</span><span class="p">]</span>
+    <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">single_ctx_desc</span><span class="p">[</span><span class="s2">"uri"</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">single_ctx_desc</span><span class="p">[</span><span class="s2">"hw"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"adrv9361"</span>
+    <span class="k">assert</span> <span class="s2">"ad9361-phy"</span> <span class="ow">in</span> <span class="n">single_ctx_desc</span><span class="p">[</span><span class="s2">"devices"</span><span class="p">]</span>
 </pre></div>
 </div>
 </section>
@@ -438,11 +438,11 @@ contexts are found.</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
 
 
-<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">&quot;fmcomms2&quot;</span><span class="p">)</span>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">"fmcomms2"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_all_boards</span><span class="p">(</span><span class="n">context_desc</span><span class="p">):</span>
     <span class="k">for</span> <span class="n">ctx_d</span> <span class="ow">in</span> <span class="n">context_desc</span><span class="p">:</span>
-        <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">ctx_d</span><span class="p">[</span><span class="s2">&quot;uri&quot;</span><span class="p">])</span>
-        <span class="n">phy</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;ad9361-phy&quot;</span><span class="p">)</span>
+        <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">ctx_d</span><span class="p">[</span><span class="s2">"uri"</span><span class="p">])</span>
+        <span class="n">phy</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"ad9361-phy"</span><span class="p">)</span>
         <span class="k">assert</span> <span class="n">phy</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
 </pre></div>
 </div>
@@ -473,21 +473,21 @@ returns all found contexts and no filtering is applied.</p>
 </table>
 </div>
 <p><strong>Single hardware name:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">&quot;pluto&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">"pluto"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_pluto_only</span><span class="p">(</span><span class="n">iio_uri</span><span class="p">):</span>
     <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">iio_uri</span><span class="p">)</span>
     <span class="o">...</span>
 </pre></div>
 </div>
 <p><strong>Accept any of a list:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">([</span><span class="s2">&quot;pluto&quot;</span><span class="p">,</span> <span class="s2">&quot;adrv9361&quot;</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">([</span><span class="s2">"pluto"</span><span class="p">,</span> <span class="s2">"adrv9361"</span><span class="p">])</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_pluto_or_adrv</span><span class="p">(</span><span class="n">iio_uri</span><span class="p">):</span>
     <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">iio_uri</span><span class="p">)</span>
     <span class="o">...</span>
 </pre></div>
 </div>
 <p><strong>Disable during emulation:</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">&quot;pluto&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">"pluto"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_real_hw_only</span><span class="p">(</span><span class="n">iio_uri</span><span class="p">):</span>
     <span class="c1"># This test is skipped when --emu is used</span>
     <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">iio_uri</span><span class="p">)</span>
@@ -512,7 +512,7 @@ sample rates or signal paths) can opt out with the second marker argument:</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 
 
-<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">&quot;pluto&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>  <span class="c1"># True = skip when --emu is active</span>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">"pluto"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>  <span class="c1"># True = skip when --emu is active</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_real_pluto</span><span class="p">(</span><span class="n">iio_uri</span><span class="p">):</span>
     <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">iio_uri</span><span class="p">)</span>
     <span class="o">...</span>
@@ -602,10 +602,10 @@ endpoint, e.g. <code class="docutils literal notranslate"><span class="pre">&quo
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 <span class="gp">&gt;&gt;&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">&quot;pluto&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">"pluto"</span><span class="p">)</span>
 <span class="gp">... </span><span class="k">def</span><span class="w"> </span><span class="nf">test_pluto</span><span class="p">(</span><span class="n">iio_uri</span><span class="p">):</span>
 <span class="gp">... </span>    <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">iio_uri</span><span class="p">)</span>
-<span class="gp">... </span>    <span class="k">assert</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;ad9361-phy&quot;</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">assert</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"ad9361-phy"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p class="rubric">Notes</p>
@@ -638,11 +638,11 @@ is skipped.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 <span class="gp">&gt;&gt;&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">&quot;adrv9361&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">"adrv9361"</span><span class="p">)</span>
 <span class="gp">... </span><span class="k">def</span><span class="w"> </span><span class="nf">test_drivers</span><span class="p">(</span><span class="n">single_ctx_desc</span><span class="p">):</span>
-<span class="gp">... </span>    <span class="k">assert</span> <span class="n">single_ctx_desc</span><span class="p">[</span><span class="s2">&quot;hw&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;adrv9361&quot;</span>
-<span class="gp">... </span>    <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">single_ctx_desc</span><span class="p">[</span><span class="s2">&quot;uri&quot;</span><span class="p">])</span>
-<span class="gp">... </span>    <span class="k">assert</span> <span class="s2">&quot;ad9361-phy&quot;</span> <span class="ow">in</span> <span class="n">single_ctx_desc</span><span class="p">[</span><span class="s2">&quot;devices&quot;</span><span class="p">]</span>
+<span class="gp">... </span>    <span class="k">assert</span> <span class="n">single_ctx_desc</span><span class="p">[</span><span class="s2">"hw"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"adrv9361"</span>
+<span class="gp">... </span>    <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">single_ctx_desc</span><span class="p">[</span><span class="s2">"uri"</span><span class="p">])</span>
+<span class="gp">... </span>    <span class="k">assert</span> <span class="s2">"ad9361-phy"</span> <span class="ow">in</span> <span class="n">single_ctx_desc</span><span class="p">[</span><span class="s2">"devices"</span><span class="p">]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -669,11 +669,11 @@ same shape as <a class="reference internal" href="#pytest_libiio.plugin.single_c
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 <span class="gp">&gt;&gt;&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">&quot;fmcomms2&quot;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">"fmcomms2"</span><span class="p">)</span>
 <span class="gp">... </span><span class="k">def</span><span class="w"> </span><span class="nf">test_all_boards</span><span class="p">(</span><span class="n">context_desc</span><span class="p">):</span>
 <span class="gp">... </span>    <span class="k">for</span> <span class="n">desc</span> <span class="ow">in</span> <span class="n">context_desc</span><span class="p">:</span>
-<span class="gp">... </span>        <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">desc</span><span class="p">[</span><span class="s2">&quot;uri&quot;</span><span class="p">])</span>
-<span class="gp">... </span>        <span class="k">assert</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">&quot;ad9361-phy&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<span class="gp">... </span>        <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">desc</span><span class="p">[</span><span class="s2">"uri"</span><span class="p">])</span>
+<span class="gp">... </span>        <span class="k">assert</span> <span class="n">ctx</span><span class="o">.</span><span class="n">find_device</span><span class="p">(</span><span class="s2">"ad9361-phy"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
 </pre></div>
 </div>
 </dd></dl>

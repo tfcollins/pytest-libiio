@@ -380,10 +380,20 @@
         <article role="main" id="furo-main-content">
           <section id="emulation">
 <h1>Emulation<a class="headerlink" href="#emulation" title="Link to this heading">¶</a></h1>
-<p>By leveraging <a class="reference external" href="https://github.com/analogdevicesinc/iio-emu">iio-emu</a> hardware or contexts can be emulated for testing without physical devices. However, currently this emulation does not validate attribute rates, states of drivers, or equivalent data sources. This feature should be used to test a library itself rather than hardware drivers.</p>
+<p>Hardware or contexts can be emulated for testing without physical devices:</p>
+<ul class="simple">
+<li><p><strong>libiio v0.x</strong>: Uses <a class="reference external" href="https://github.com/analogdevicesinc/iio-emu">iio-emu</a>.</p></li>
+<li><p><strong>libiio v1.x</strong>: Uses libiio’s built-in <code class="docutils literal notranslate"><span class="pre">iiod-emu</span></code> (<code class="docutils literal notranslate"><span class="pre">WITH_EMU_BACKEND=ON</span></code> and <code class="docutils literal notranslate"><span class="pre">WITH_IIOD_EMU=ON</span></code>), which serves <code class="docutils literal notranslate"><span class="pre">emu:&lt;device.xml&gt;</span></code> contexts over TCP without requiring <code class="docutils literal notranslate"><span class="pre">iio-emu</span></code>.</p></li>
+</ul>
+<p>By default (<code class="docutils literal notranslate"><span class="pre">--emu-backend=auto</span></code>), <strong>pytest-libiio</strong> automatically selects <code class="docutils literal notranslate"><span class="pre">iiod-emu</span></code> when libiio v1.x is installed and <code class="docutils literal notranslate"><span class="pre">iio-emu</span></code> when libiio v0.x is installed. You can override this explicitly with <code class="docutils literal notranslate"><span class="pre">--emu-backend=iiod-emu</span></code> or <code class="docutils literal notranslate"><span class="pre">--emu-backend=iio-emu</span></code>.</p>
+<p>However, currently this emulation does not validate attribute rates, states of drivers, or equivalent data sources. This feature should be used to test a library itself rather than hardware drivers.</p>
 <section id="set-up">
 <h2>Set up<a class="headerlink" href="#set-up" title="Link to this heading">¶</a></h2>
-<p>To use device emulation you will need <a class="reference external" href="https://github.com/analogdevicesinc/libtinyiiod">libtinyiiod</a> and <a class="reference external" href="https://github.com/analogdevicesinc/iio-emu">iio-emu</a> libraries installed. <strong>pytest-libiio</strong> will take care of managing the <em>iio-emu</em> server automatically for you. <strong>iio-emu</strong> will also provide additional utilities incase XML need to be created for new devices.</p>
+<ul class="simple">
+<li><p><strong>libiio v0.x</strong>: Install <a class="reference external" href="https://github.com/analogdevicesinc/libtinyiiod">libtinyiiod</a> and <a class="reference external" href="https://github.com/analogdevicesinc/iio-emu">iio-emu</a>.</p></li>
+<li><p><strong>libiio v1.x</strong>: Build <a class="reference external" href="https://github.com/analogdevicesinc/libiio">libiio</a> with <code class="docutils literal notranslate"><span class="pre">-DWITH_EMU_BACKEND=ON</span> <span class="pre">-DWITH_IIOD_EMU=ON</span></code> and ensure <code class="docutils literal notranslate"><span class="pre">iiod-emu</span></code> is on your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p></li>
+</ul>
+<p><strong>pytest-libiio</strong> will take care of managing the emulator server automatically for you.</p>
 </section>
 <section id="adding-device-support">
 <h2>Adding device support<a class="headerlink" href="#adding-device-support" title="Link to this heading">¶</a></h2>
@@ -404,7 +414,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">iio</span>
 
 
-<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">&quot;pluto&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>  <span class="c1"># Set True disables test during emulation</span>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">iio_hardware</span><span class="p">(</span><span class="s2">"pluto"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>  <span class="c1"># Set True disables test during emulation</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_libiio_device</span><span class="p">(</span><span class="n">iio_uri</span><span class="p">):</span>
     <span class="n">ctx</span> <span class="o">=</span> <span class="n">iio</span><span class="o">.</span><span class="n">Context</span><span class="p">(</span><span class="n">iio_uri</span><span class="p">)</span>
     <span class="o">...</span>
