@@ -16,7 +16,7 @@ jobs:
         run: |
           bash ./.github/scripts/install_libiio.sh
           pip install -r requirements_doc.txt
-          pip install .
+          pip install "pylibiio==0.23.1" .
 
       - name: Build docs
         run: |
